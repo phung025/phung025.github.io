@@ -4,86 +4,62 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Nam Phung - Project Details</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
   <link href="../assets/css/style.css" rel="stylesheet">
 </head>
 <body>
 
   <site-header active="portfolio" root="../"></site-header>
 
-  <div class="container terminal-transition">
+  <div class="container">
+    <p class="back-link"><a href="../portfolio.html">&larr; Back to portfolio</a></p>
 
-    <!-- Navigation Back Link -->
-    <div style="margin-bottom: 20px;">
-      <a href="../portfolio.html" style="font-size: 13px; font-weight: bold;">← BACK TO PORTFOLIO</a>
-    </div>
+    <h2>BioTuring Cell Search — High-Dimensional Retrieval Engine</h2>
 
-    <div class="panel">
-      <div class="panel-title">PROJECT SPECIFICATIONS</div>
+    <div class="layout">
+      <div id="main">
+        <h3>Overview</h3>
+        <p>
+          A primary bottleneck in single-cell transcriptomics is cell type annotation, a manual process requiring researchers to compare experimental expression values against fragmented marker gene literature. The BioTuring Cell Search engine solves this by transforming cell classification into an algorithmic search and retrieval task.
+        </p>
+        <p>
+          By leveraging BioTuring’s curated reference database, the system executes high-dimensional distance queries to identify annotated populations with identical expression behaviors. This allows researchers to immediately map unknown clusters to high-confidence cell identities in near real-time.
+        </p>
 
-      <div class="grid-2">
-        <!-- Left Side: Visual Assets / Interface & Algorithm Screens -->
-        <div>
-          <h2 style="font-size: 16px; margin-top: 0; line-height: 1.4; color: #1c1917;">
-            BioTuring Cell Search — High-Dimensional Retrieval Engine
-          </h2>
+        <h3>Core engineering contributions</h3>
+        <h4>Algorithm Research &amp; Cross-Platform Metrics</h4>
+        <p>
+          Researched and implemented specialized similarity metrics to accurately evaluate matrix correlation profiles across highly variable contexts. Designed mathematical normalization paths to overcome differences in single-cell sequencing platforms, quantification units, and batch effects.
+        </p>
 
-          <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
-            <div style="border: 1px solid #e5e7eb; padding: 10px; background-color: #ffffff; text-align: center;">
-              <img src="../assets/img/portfolio/cell_search.png" alt="Cell Search Statistical Profile" style="max-width: 100%; height: auto;">
-            </div>
-            <div style="border: 1px solid #e5e7eb; padding: 10px; background-color: #ffffff; text-align: center;">
-              <img src="../assets/img/portfolio/bioturing_cell_search.png" alt="Cell Search Integration Dashboard" style="max-width: 100%; height: auto;">
-            </div>
-          </div>
-        </div>
+        <h4>High-Performance Backend &amp; API Layer</h4>
+        <p>
+          Architected the core execution engine and built production-ready backend API service structures. Optimized query paths to perform lightning-fast similarity lookups across multi-million-cell expression profiles without introducing computational lags.
+        </p>
 
-        <!-- Right Side: Metadata & Architectural Abstract -->
-        <div>
-          <div style="border-bottom: 1px dashed #e5e7eb; padding-bottom: 15px; margin-bottom: 15px;">
-            <div class="data-row"><span class="data-label">PROJECT TYPE</span><span class="data-value">ALGORITHM / BACKEND</span></div>
-            <div class="data-row"><span class="data-label">COMPANY</span><span class="data-value">BIOTURING INC.</span></div>
-            <div class="data-row"><span class="data-label">PLATFORM URL</span><span class="data-value"><a href="https://bioturing.com/" target="_blank">BIOTURING.COM</a></span></div>
-            <div class="data-row"><span class="data-label">TIMELINE</span><span class="data-value">03/2020 - 08/2020</span></div>
-          </div>
+        <h4>Interactive Evaluation Workspace</h4>
+        <p>
+          Developed the frontend interactive search modules, providing a clean portal for laboratory teams to execute queries, manipulate thresholds, and visually interpret statistical alignment metrics against reference database layers.
+        </p>
 
-          <h3 style="font-size: 12px; color: #71717a; margin-bottom: 10px;">OVERVIEW</h3>
-          <p style="text-transform: none; font-size: 13px; line-height: 1.6; margin: 0 0 25px 0;">
-            A primary bottleneck in single-cell transcriptomics is cell type annotation, a manual process requiring researchers to compare experimental expression values against fragmented marker gene literature. The BioTuring Cell Search engine solves this by transforming cell classification into an algorithmic search and retrieval task.
-            <br><br>
-            By leveraging BioTuring’s curated reference database, the system executes high-dimensional distance queries to identify annotated populations with identical expression behaviors. This allows researchers to immediately map unknown clusters to high-confidence cell identities in near real-time.
-          </p>
-
-          <h3 style="font-size: 12px; color: #71717a; margin-bottom: 15px;">CORE ENGINEERING CONTRIBUTIONS</h3>
-
-          <div style="display: flex; flex-direction: column; gap: 20px;">
-            <div>
-              <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1c1917;">Algorithm Research & Cross-Platform Metrics</h4>
-              <p style="text-transform: none; font-size: 12px; line-height: 1.5; color: #4b5563; margin: 0;">
-                Researched and implemented specialized similarity metrics to accurately evaluate matrix correlation profiles across highly variable contexts. Designed mathematical normalization paths to overcome differences in single-cell sequencing platforms, quantification units, and batch effects.
-              </p>
-            </div>
-
-            <div>
-              <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1c1917;">High-Performance Backend & API Layer</h4>
-              <p style="text-transform: none; font-size: 12px; line-height: 1.5; color: #4b5563; margin: 0;">
-                Architected the core execution engine and built production-ready backend API service structures. Optimized query paths to perform lightning-fast similarity lookups across multi-million-cell expression profiles without introducing computational lags.
-              </p>
-            </div>
-
-            <div>
-              <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1c1917;">Interactive Evaluation Workspace</h4>
-              <p style="text-transform: none; font-size: 12px; line-height: 1.5; color: #4b5563; margin: 0;">
-                Developed the frontend interactive search modules, providing a clean portal for laboratory teams to execute queries, manipulate thresholds, and visually interpret statistical alignment metrics against reference database layers.
-              </p>
-            </div>
-          </div>
-
+        <h3>Gallery</h3>
+        <div class="gallery">
+          <figure>
+            <img src="../assets/img/portfolio/cell_search.png" alt="Cell Search Statistical Profile">
+          </figure>
+          <figure>
+            <img src="../assets/img/portfolio/bioturing_cell_search.png" alt="Cell Search Integration Dashboard">
+          </figure>
         </div>
       </div>
 
+      <div id="sidebar">
+        <dl class="facts">
+          <dt>Project type</dt><dd>Algorithm / backend</dd>
+          <dt>Company</dt><dd>BioTuring</dd>
+          <dt>Platform URL</dt><dd><a href="https://bioturing.com/" target="_blank">bioturing.com</a></dd>
+          <dt>Timeline</dt><dd>03/2020 - 08/2020</dd>
+        </dl>
+      </div>
     </div>
   </div>
 

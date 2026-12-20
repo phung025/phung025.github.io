@@ -1,486 +1,292 @@
+/*
+ * Nam Phung - Portfolio
+ * Plain, document-style layout modelled on the classic Watchmaker Framework site:
+ * a title block, a single ribbon of links, a main column with a right sidebar.
+ */
+
 body {
-    background-color: #fcfbfa; /* Clean off-white paper background */
-    color: #2d2926; /* University Maroon-Black for crisp, professional readability */
-    font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
-    font-size: 15px; /* Increased from 14px */
-    line-height: 1.6; /* Increased from 1.5 */
-    text-transform: uppercase;
+    background-color: #ffffff;
+    color: #222222;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 16px;
+    line-height: 1.6;
     margin: 0;
     padding: 0;
 }
 
 a {
-    color: #7a0019; /* UMN Maroon as the primary interactive/brand accent */
+    color: #1f4e8c;
     text-decoration: none;
 }
 a:hover {
     text-decoration: underline;
-    background-color: #ffde7a; /* Soft Gold tint for hover states */
 }
 
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 4px solid #7a0019; /* Updated to Maroon */
-    padding: 15px 20px;
-    background-color: #ffcc33; /* Updated to UMN Gold */
-    position: relative;
-    z-index: 1000;
-}
-
-.navbar-brand {
-    font-weight: bold;
-    color: #7a0019; /* UMN Maroon for prominent branding */
-    font-size: 18px; /* Added for prominence */
-}
-
-.mobile-nav-toggle {
-    display: none;
-    cursor: pointer;
-    font-size: 28px; /* Increased from 24px */
-    color: #7a0019;
-    border: none;
-    background: none;
-    padding: 0;
-}
-
-.nav-links {
-    display: flex;
-    gap: 20px; /* Restored original gap */
-    color: #7a0019; /* Updated to Maroon */
-}
-.nav-links a {
-    color: #7a0019; /* Updated to Maroon */
-    font-size: 14px; /* Increased from 13px */
-    padding: 2px 4px; /* Minimal padding for text background effect */
-    transition: background-color 0.2s ease; /* Smooth transition */
-}
-.nav-links a.active {
-    color: #7a0019;
-    font-weight: bold;
-    border-bottom: 4px solid #7a0019; /* Increased from 3px */
-}
-.nav-links a:hover {
-    background-color: #ffffff; /* White background on hover */
-    color: #7a0019; /* Keep text Maroon */
-    text-decoration: none;
-}
-
-.container {
-    max-width: 1050px; /* Slightly wider */
-    margin: 0 auto;
-    padding: 20px; /* Reduced from 40px 20px */
-}
-
-/* New: Centering and ASCII Responsiveness */
-.full-height-center {
-    min-height: calc(100vh - 80px); /* Adjust based on navbar height */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.ascii-art {
-    font-size: 8px;
-    line-height: 1.0;
-    color: #7a0019;
-    margin: 0;
-    padding: 0;
-    white-space: pre;
-    overflow-x: auto;
-    text-align: center; /* Helpful for some browsers */
-}
-
-@media (max-width: 600px) {
-    .ascii-art {
-        font-size: 4px; /* Scale down for mobile */
-    }
-}
-
-.grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px; /* Increased gap */
-}
-
-.centered-panel {
-    max-width: 600px;
-    margin: 0 auto;
-}
-
-
-.panel {
-    border: 3px solid #e2dfdc; /* Increased from 2px */
-    background-color: #ffffff;
-    padding: 20px; /* Reduced from 25px */
-    box-shadow: 0 4px 6px rgba(122, 0, 25, 0.06); /* Slightly more prominent shadow */
-}
-
-.panel-title {
-    color: #7a0019; /* UMN Maroon for clear hierarchy */
-    border-bottom: 3px solid #ffcc33; /* Increased from 2px */
-    padding-bottom: 12px;
-    margin-bottom: 20px;
-    font-size: 14px; /* Increased from 12px */
-    font-weight: 700; /* Increased weight */
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-@media (max-width: 991px) {
-    .panel-title {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-}
-
-.data-row {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 12px;
-    border-bottom: 1px dotted #e2dfdc; /* Reduced from 3px */
-    padding-bottom: 6px;
-}
-
-.data-label {
-    color: #5b5651;
-}
-.data-value {
-    color: #2d2926;
-    text-align: right;
-}
-
-/* Mobile adjustments */
-@media (max-width: 991px) {
-    .navbar {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        padding: 15px 20px;
-        position: relative;
-    }
-
-    .navbar-brand {
-        margin-bottom: 0;
-    }
-
-    .mobile-nav-toggle {
-        display: block;
-    }
-
-    .nav-links {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background-color: #ffcc33; /* Updated to UMN Gold */
-        padding: 25px;
-        border-bottom: 4px solid #7a0019; /* Updated to Maroon */
-        z-index: 999;
-        gap: 20px;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-    }
-
-    .nav-links.nav-active {
-        display: flex;
-    }
-
-    .nav-links span {
-        display: none;
-    }
-
-    .grid-2 {
-        grid-template-columns: 1fr;
-    }
-
-    .container {
-        padding: 20px 15px;
-    }
-
-    .log-header {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .log-date {
-        font-size: 13px;
-    }
-
-    .data-row {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .data-value {
-        text-align: left;
-    }
-}
-
-.log-entry {
-    border-bottom: 1px solid #e2dfdc; /* Reduced from 3px */
-    padding: 8px 0;
-}
-
-.log-header {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 12px;
-}
-
-.log-title {
-    color: #7a0019; /* UMN Maroon for main visual anchors */
-    font-weight: bold;
-    font-size: 16px; /* Added for better hierarchy */
-}
-.log-date {
-    color: #5b5651;
-    font-size: 14px;
-}
-.log-body {
-    margin-bottom: 0; /* Reduced from 15px */
-    color: #2d2926;
-}
-
-details {
-    margin-top: 15px;
-}
-
-summary {
-    color: #a30022; /* Slightly lighter interactive maroon */
-    cursor: pointer;
-    font-size: 14px; /* Increased from 13px */
-    user-select: none;
-}
-
-summary:hover {
-    color: #7a0019;
-}
-
-.details-content {
-    padding-left: 20px;
-    border-left: 4px solid #ffcc33; /* Increased from 3px */
-    margin: 12px 0 12px 5px;
-    color: #5b5651;
-    font-size: 14px; /* Increased from 13px */
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-}
-
-th, td {
-    padding: 12px;
-    text-align: left;
-    border-bottom: 1px solid #e2dfdc; /* Reduced from 3px */
-}
-
-th {
-    color: #5b5651;
+h1, h2, h3, h4 {
     font-weight: normal;
-    font-size: 13px; /* Increased from 12px */
-}
-td {
-    color: #2d2926;
-    font-size: 14px; /* Increased from 13px */
+    color: #111111;
+    line-height: 1.3;
 }
 
-/* Status badges tailored to complement Maroon and Gold */
-.status-green {
-    color: #15803d; /* Forest green */
-    font-weight: 600;
-}
-.status-yellow {
-    color: #b45309; /* Deep amber */
-    font-weight: 600;
-}
-.status-cyan {
-    color: #0369a1; /* Deep sky blue */
-    font-weight: 600;
+h2 {
+    font-size: 1.5em;
+    margin: 1.6em 0 0.6em 0;
+    padding-bottom: 0.2em;
+    border-bottom: 1px solid #d8d8d8;
 }
 
-/* Smooth Paper Fade-In Transition */
-.terminal-transition {
-    animation: lightBoot 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    opacity: 0;
-    transform: translateY(8px);
+h3 {
+    font-size: 1.15em;
+    margin: 1.4em 0 0.4em 0;
 }
 
-@keyframes lightBoot {
-    0% {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
+h4 {
+    font-size: 1em;
+    font-weight: bold;
+    margin: 1.2em 0 0.3em 0;
+}
+h4 + p {
+    margin-top: 0;
 }
 
-/* Theme Toggle Button */
-.theme-toggle-btn {
-    background: none;
-    border: none;
-    color: #7a0019; /* Maroon in light mode */
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    cursor: pointer;
-    padding: 2px 4px;
-    text-transform: uppercase;
-    transition: background-color 0.2s ease, color 0.2s ease;
+ul, ol {
+    padding-left: 1.4em;
 }
-.theme-toggle-btn:hover {
-    background-color: #ffffff;
+li {
+    margin-bottom: 0.5em;
+}
+
+/* --- Page container --- */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px 40px 24px;
+}
+
+/* --- Title block --- */
+#title {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 36px 24px 12px 24px;
+}
+#title h1 {
+    font-size: 2.6em;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+#title h1 a {
+    color: #111111;
+}
+#title h1 a:hover {
     text-decoration: none;
 }
 
-/* PDF link styling utility */
-.pdf-link {
-    color: #2563eb;
+/* --- Ribbon (navigation) --- */
+#ribbon {
+    width: calc(100% - 48px);
+    max-width: 960px;
+    margin: 12px auto 28px auto;
+    padding: 8px 0;
+    border-top: 1px solid #d8d8d8;
+    border-bottom: 1px solid #d8d8d8;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    color: #666666;
+    box-sizing: border-box;
+}
+#ribbon a {
+    margin-right: 18px;
+    white-space: nowrap;
+}
+#ribbon a.active {
+    color: #111111;
+    font-weight: bold;
 }
 
-
-/* --- Dark Theme (ProtoXell Palette) Overrides --- */
-body.dark-theme {
-    background-color: #121212; /* ProtoXell Primary Background */
-    color: #f5f5f5; /* ProtoXell Primary Text */
+/* --- Main column + right sidebar --- */
+.layout {
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+}
+#main {
+    flex: 1;
+    min-width: 0;
+}
+#sidebar {
+    flex: 0 0 260px;
+    font-size: 15px;
+}
+#sidebar h2:first-child,
+#main h2:first-child,
+#main h3:first-child,
+#main p:first-child {
+    margin-top: 0;
 }
 
-body.dark-theme a {
-    color: #80c148; /* ProtoXell Green */
-}
-body.dark-theme a:hover {
-    background-color: #515151; /* ProtoXell Secondary 2 Background */
-    color: #80c148;
+.lead {
+    font-size: 1.1em;
 }
 
-body.dark-theme .navbar {
-    background-color: #2b2b2b; /* ProtoXell Secondary Background */
-    border-bottom: 4px solid #80c148;
+/* Key figures and contributions */
+.hl {
+    color: #8b1e1e;
+    font-weight: bold;
 }
-body.dark-theme .navbar-brand {
-    color: #80c148;
+
+.muted {
+    color: #666666;
 }
-body.dark-theme .nav-links {
-    color: #f5f5f5;
+
+/* --- Feature-style lists: bold name, dash, description --- */
+ul.features li {
+    margin-bottom: 0.8em;
 }
-body.dark-theme .nav-links a {
-    color: #f5f5f5;
+
+/* --- Back link on detail pages --- */
+.back-link {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 14px;
 }
-body.dark-theme .nav-links a.active {
-    color: #80c148;
-    border-bottom: 4px solid #80c148;
+
+/* --- Resume entries --- */
+.entry {
+    margin-bottom: 1.8em;
 }
-body.dark-theme .nav-links a:hover {
-    background-color: #515151;
-    color: #80c148;
+.entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
 }
-@media (max-width: 991px) {
-    body.dark-theme .nav-links {
-        background-color: #2b2b2b;
-        border-bottom: 4px solid #80c148;
+.entry-title {
+    font-weight: bold;
+}
+.entry-date {
+    color: #666666;
+    font-style: italic;
+    white-space: nowrap;
+}
+.entry-role {
+    font-style: italic;
+}
+.entry ul {
+    margin-top: 0.4em;
+}
+
+/* --- Key/value rows --- */
+dl.facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 16px;
+    margin: 0 0 1.5em 0;
+}
+dl.facts dt {
+    color: #666666;
+}
+dl.facts dd {
+    margin: 0;
+}
+
+/* --- Figures --- */
+figure {
+    margin: 0 0 1.5em 0;
+}
+figure img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #d8d8d8;
+}
+
+/* --- Image gallery (detail pages) --- */
+.gallery:focus {
+    outline: none;
+}
+.gallery-viewport {
+    overflow: hidden;
+    border: 1px solid #d8d8d8;
+    transition: height 0.4s ease;
+}
+.gallery-track {
+    display: flex;
+    align-items: flex-start;
+    transition: transform 0.4s ease;
+}
+.gallery-track figure {
+    flex: 0 0 100%;
+    margin: 0;
+}
+.gallery-track figure img {
+    display: block;
+    width: 100%;
+    border: none;
+}
+.gallery-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 14px;
+}
+.gallery-controls button {
+    background: none;
+    border: none;
+    padding: 4px 0;
+    color: #1f4e8c;
+    font: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.gallery-controls button:hover {
+    text-decoration: underline;
+}
+.gallery-caption {
+    color: #666666;
+    text-align: center;
+}
+
+/* --- Publications --- */
+ol.publications li {
+    margin-bottom: 1em;
+}
+
+/* --- Home page ASCII art --- */
+.ascii-art {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 4.3px;
+    line-height: 1.0;
+    color: #555555;
+    margin: 0 0 1em 0;
+    white-space: pre;
+    overflow: hidden;
+}
+
+/* --- Narrow screens: stack the sidebar under the main column --- */
+@media (max-width: 760px) {
+    .layout {
+        flex-direction: column;
+        gap: 0;
     }
-}
-
-body.dark-theme .theme-toggle-btn {
-    color: #f5f5f5;
-}
-body.dark-theme .theme-toggle-btn:hover {
-    background-color: #515151;
-}
-
-body.dark-theme .pdf-link {
-    color: #80c148; /* ProtoXell Green/Lime */
-}
-
-body.dark-theme .panel {
-    background-color: #121212; /* ProtoXell Secondary Background */
-    border: 3px solid #515151; /* ProtoXell Secondary 2 */
-    box-shadow: 0 4px 6px rgba(128, 193, 72, 0.08); /* ProtoXell Green Glow */
-}
-body.dark-theme .panel-title {
-    color: #80c148; /* ProtoXell Green */
-    border-bottom: 3px solid #80c148;
-}
-
-body.dark-theme .data-row {
-    border-bottom: 1px dotted #515151;
-}
-body.dark-theme .data-label {
-    color: #999999; /* ProtoXell Secondary Text */
-}
-body.dark-theme .data-value {
-    color: #f5f5f5; /* ProtoXell Primary Text */
-}
-
-body.dark-theme .log-entry {
-    border-bottom: 1px solid #515151;
-}
-body.dark-theme .log-title {
-    color: #80c148; /* ProtoXell Green */
-}
-body.dark-theme .log-date {
-    color: #999999;
-}
-body.dark-theme .log-body {
-    color: #f5f5f5;
-}
-
-body.dark-theme summary {
-    color: #80c148;
-}
-body.dark-theme summary:hover {
-    color: #59a9ff; /* ProtoXell Blue */
-}
-body.dark-theme .details-content {
-    border-left: 4px solid #80c148;
-    color: #999999;
-}
-
-body.dark-theme th, body.dark-theme td {
-    border-bottom: 1px solid #515151;
-}
-body.dark-theme th {
-    color: #999999;
-}
-body.dark-theme td {
-    color: #f5f5f5;
-}
-
-body.dark-theme .status-green {
-    color: #80c148; /* ProtoXell Green */
-}
-body.dark-theme .status-yellow {
-    color: #ffa726; /* Warm orange/amber accent */
-}
-body.dark-theme .status-cyan {
-    color: #59a9ff; /* ProtoXell Blue */
-}
-
-body.dark-theme .ascii-art {
-    color: #80c148; /* ProtoXell Green for dark terminal art */
-}
-
-
-/* Force dark-theme readability on hardcoded inline styles */
-body.dark-theme h2,
-body.dark-theme h4,
-body.dark-theme [style*="color: #1c1917"] {
-    color: #80c148 !important; /* ProtoXell Lime */
-}
-body.dark-theme h3 {
-    color: #999999 !important; /* ProtoXell Light Gray */
-}
-body.dark-theme [style*="color: #4b5563"] {
-    color: #f5f5f5 !important; /* ProtoXell Primary Text */
-}
-
-body.dark-theme .mobile-nav-toggle {
-    color: #80c148;
+    #sidebar {
+        flex: none;
+        width: 100%;
+    }
+    #title {
+        padding: 24px 16px 8px 16px;
+    }
+    #title h1 {
+        font-size: 2em;
+    }
+    #ribbon {
+        width: calc(100% - 32px);
+    }
+    .container {
+        padding: 0 16px 32px 16px;
+    }
+    .entry-header {
+        flex-direction: column;
+        gap: 0;
+    }
 }

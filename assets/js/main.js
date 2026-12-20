@@ -6,49 +6,30 @@
 (function() {
   "use strict";
 
-  // Apply saved theme immediately on load to prevent flash
-  const savedTheme = localStorage.getItem('theme');
-  if (savedTheme === 'dark') {
-    document.body.classList.add('dark-theme');
-  }
-
   /**
    * SiteHeader Web Component
-   * Handles the Canvas and Navbar across all pages
+   * Renders the title block and the ribbon of links across all pages
    */
   class SiteHeader extends HTMLElement {
     connectedCallback() {
       const active = this.getAttribute('active') || '';
       const root = this.getAttribute('root') || '';
-      const isDark = document.body.classList.contains('dark-theme');
+      const link = (key, href, label) =>
+        `<a href="${root}${href}" class="${active === key ? 'active' : ''}">${label}</a>`;
 
       this.innerHTML = `
-        <canvas id="fractal-canvas" style="position: fixed; top:0; left:0; width:100vw; height:100vh; z-index:-1; opacity:0.15; pointer-events:none;"></canvas>
-        <div class="navbar">
-          <div class="navbar-brand">NAM PHUNG</div>
-          <button class="mobile-nav-toggle">☰</button>
-          <div class="nav-links">
-            <a href="${root}index.html" class="${active === 'home' ? 'active' : ''}">HOME</a>
-            <span>|</span>
-            <a href="${root}resume.html" class="${active === 'resume' ? 'active' : ''}">RESUME</a>
-            <span>|</span>
-            <a href="${root}portfolio.html" class="${active === 'portfolio' ? 'active' : ''}">PORTFOLIO</a>
-            <span>|</span>
-            <a href="${root}publications.html" class="${active === 'publications' ? 'active' : ''}">PUBLICATIONS</a>
-            <span>|</span>
-            <a href="https://www.linkedin.com/in/namphung/" target="_blank">LINKEDIN</a>
-            <span>|</span>
-            <a href="https://github.com/phung025/" target="_blank">GITHUB</a>
-            <span>|</span>
-            <button id="theme-toggle" class="theme-toggle-btn">[ THEME: ${isDark ? 'DARK' : 'LIGHT'} ]</button>
-          </div>
+        <div id="title">
+          <h1><a href="${root}index.html">Nam Phung</a></h1>
+        </div>
+        <div id="ribbon">
+          ${link('home', 'index.html', 'Home')}
+          ${link('resume', 'resume.html', 'Resume')}
+          ${link('portfolio', 'portfolio.html', 'Portfolio')}
+          ${link('publications', 'publications.html', 'Publications')}
+          <a href="https://www.linkedin.com/in/namphung/" target="_blank">LinkedIn</a>
+          <a href="https://github.com/phung025/" target="_blank">GitHub</a>
         </div>
       `;
-
-      // Re-initialize fractal tree, mobile toggle, and theme toggle after injection
-      initFractalCanvas();
-      setupMobileToggle(this);
-      setupThemeToggle(this);
     }
   }
 
@@ -138,141 +119,6 @@
         el: '.swiper-pagination',
         type: 'bullets',
         clickable: true
-      }
-    });
-  }
-
-  /**
-   * Neural Network / Universe Background
-   */
-  function drawNeuralNetwork(ctx, width, height) {
-    ctx.clearRect(0, 0, width, height);
-
-    const isMobile = window.innerWidth <= 991;
-    // High density node count
-    const nodeCount = isMobile ? 150 : 350;
-    const connectionDist = isMobile ? 100 : 180;
-    const nodes = [];
-
-    const isDark = document.body.classList.contains('dark-theme');
-    const primaryAccent = isDark ? '#80C148' : '#7a0019';
-    const secondaryAccent = isDark ? '#59A9FF' : '#ffcc33';
-    const palette = [primaryAccent, secondaryAccent];
-
-    // Generate random nodes
-    for (let i = 0; i < nodeCount; i++) {
-      nodes.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        size: Math.random() * (isMobile ? 2 : 3.5) + 1,
-        color: palette[Math.floor(Math.random() * palette.length)]
-      });
-    }
-
-    // Draw connections (edges)
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const dx = nodes[i].x - nodes[j].x;
-        const dy = nodes[i].y - nodes[j].y;
-        const distSq = dx * dx + dy * dy;
-
-        if (distSq < connectionDist * connectionDist) {
-          const dist = Math.sqrt(distSq);
-          ctx.beginPath();
-          ctx.moveTo(nodes[i].x, nodes[i].y);
-          ctx.lineTo(nodes[j].x, nodes[j].y);
-
-          // High-vibrance alpha
-          const alpha = 1 - (dist / connectionDist);
-          ctx.globalAlpha = alpha * 0.6; // Significantly more vibrant
-          ctx.lineWidth = 1.5; // Sharper, thicker lines
-
-          ctx.strokeStyle = Math.random() > 0.5 ? primaryAccent : secondaryAccent;
-          ctx.stroke();
-        }
-      }
-    }
-
-    // Draw nodes
-    for (let i = 0; i < nodes.length; i++) {
-      const node = nodes[i];
-
-      // Intense glow
-      ctx.globalAlpha = 0.25;
-      ctx.beginPath();
-      ctx.arc(node.x, node.y, node.size * 2.5, 0, Math.PI * 2);
-      ctx.fillStyle = node.color;
-      ctx.fill();
-
-      // Opaque, sharp core
-      ctx.globalAlpha = 1.0; // Max vibrance
-      ctx.beginPath();
-      ctx.arc(node.x, node.y, node.size, 0, Math.PI * 2);
-      ctx.fillStyle = node.color;
-      ctx.fill();
-    }
-
-    ctx.globalAlpha = 1.0;
-  }
-
-  function initFractalCanvas() {
-    const canvas = document.getElementById("fractal-canvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-
-    const resize = () => {
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
-      canvas.style.width = `${window.innerWidth}px`;
-      canvas.style.height = `${window.innerHeight}px`;
-      ctx.scale(dpr, dpr);
-      drawNeuralNetwork(ctx, window.innerWidth, window.innerHeight);
-    };
-
-    window.addEventListener("resize", resize);
-    resize();
-  }
-
-  /**
-   * Mobile nav toggle functionality
-   */
-  function setupMobileToggle(container) {
-    const mobileNavToggle = container.querySelector('.mobile-nav-toggle');
-    const navLinks = container.querySelector('.nav-links');
-
-    if (mobileNavToggle) {
-      mobileNavToggle.addEventListener('click', function(e) {
-        e.stopPropagation();
-        navLinks.classList.toggle('nav-active');
-        this.textContent = navLinks.classList.contains('nav-active') ? '✕' : '☰';
-      });
-    }
-
-    document.addEventListener('click', function(e) {
-      if (navLinks && navLinks.classList.contains('nav-active') && !navLinks.contains(e.target) && !mobileNavToggle.contains(e.target)) {
-        navLinks.classList.remove('nav-active');
-        mobileNavToggle.textContent = '☰';
-      }
-    });
-  }
-
-  /**
-   * Theme switcher functionality
-   */
-  function setupThemeToggle(container) {
-    const btn = container.querySelector('#theme-toggle');
-    if (!btn) return;
-    btn.addEventListener('click', function() {
-      const isDark = document.body.classList.toggle('dark-theme');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      btn.textContent = `[ THEME: ${isDark ? 'DARK' : 'LIGHT'} ]`;
-
-      // Update fractal tree background colors dynamically
-      const canvas = document.getElementById("fractal-canvas");
-      if (canvas) {
-        const ctx = canvas.getContext("2d");
-        drawNeuralNetwork(ctx, window.innerWidth, window.innerHeight);
       }
     });
   }
@@ -460,5 +306,69 @@
 
   // Initialize ASCII Art Animation
   initAsciiAnimation();
+
+  /**
+   * Image galleries on project detail pages: one image at a time, sliding
+   * between them with prev/next buttons, arrow keys or a swipe
+   */
+  function initGalleries() {
+    document.querySelectorAll('.gallery').forEach(gallery => {
+      const slides = [...gallery.querySelectorAll('figure')];
+      if (slides.length < 2) return;
+
+      const track = document.createElement('div');
+      track.className = 'gallery-track';
+      slides.forEach(slide => track.appendChild(slide));
+
+      const viewport = document.createElement('div');
+      viewport.className = 'gallery-viewport';
+      viewport.appendChild(track);
+
+      const controls = document.createElement('div');
+      controls.className = 'gallery-controls';
+      controls.innerHTML = `
+        <button type="button" class="gallery-prev" aria-label="Previous image">&larr; Prev</button>
+        <span class="gallery-caption"></span>
+        <button type="button" class="gallery-next" aria-label="Next image">Next &rarr;</button>
+      `;
+
+      gallery.append(viewport, controls);
+      gallery.tabIndex = 0;
+
+      const caption = controls.querySelector('.gallery-caption');
+      let current = 0;
+
+      const show = index => {
+        current = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        viewport.style.height = `${slides[current].offsetHeight}px`;
+        const alt = slides[current].querySelector('img').alt;
+        caption.textContent = `${current + 1} / ${slides.length} \u2014 ${alt}`;
+      };
+
+      controls.querySelector('.gallery-prev').addEventListener('click', () => show(current - 1));
+      controls.querySelector('.gallery-next').addEventListener('click', () => show(current + 1));
+      gallery.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+      });
+
+      let touchStartX = null;
+      viewport.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      viewport.addEventListener('touchend', e => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+        touchStartX = null;
+      });
+
+      // Images change the slide height once loaded, and on resize
+      slides.forEach(slide => slide.querySelector('img').addEventListener('load', () => show(current)));
+      window.addEventListener('resize', () => show(current));
+      show(0);
+    });
+  }
+
+  initGalleries();
 
 })()

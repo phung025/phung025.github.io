@@ -4,80 +4,59 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Nam Phung - Project Details</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
   <link href="../assets/css/style.css" rel="stylesheet">
 </head>
 <body>
 
   <site-header active="portfolio" root="../"></site-header>
 
-  <div class="container terminal-transition">
+  <div class="container">
+    <p class="back-link"><a href="../portfolio.html">&larr; Back to portfolio</a></p>
 
-    <!-- Navigation Back Link -->
-    <div style="margin-bottom: 20px;">
-      <a href="../portfolio.html" style="font-size: 13px; font-weight: bold;">← BACK TO PORTFOLIO</a>
-    </div>
+    <h2>BioTuring Task Scheduler &amp; Parallelization Engine</h2>
 
-    <div class="panel">
-      <div class="panel-title">PROJECT SPECIFICATIONS</div>
+    <div class="layout">
+      <div id="main">
+        <h3>Overview</h3>
+        <p>
+          The BioTuring Task Scheduler is a core asynchronous execution engine integrated across both native standalone application layers (BBrowser offline mode) and cloud architectures via the BioTuring Enterprise Server Platform (BESP). The service handles heavy, computationally intensive analytical actions initialized by end-users.
+        </p>
+        <p>
+          To eliminate legacy bottlenecks where users were constrained to synchronous, single-task processing timelines, this scheduler introduces decoupled background message queues. Task requests are cleanly ingested, parsed, and handled sequentially by independent consumer threads. Final evaluation objects are automatically mapped to a Time-To-Live (TTL) caching layer to minimize repetitive computation overhead.
+        </p>
 
-      <div class="grid-2">
-        <!-- Left Side: System Architecture / Technical Diagrams -->
-        <div>
-          <h2 style="font-size: 16px; margin-top: 0; line-height: 1.4; color: #1c1917;">
-            BioTuring Task Scheduler & Parallelization Engine
-          </h2>
-          <div style="border: 1px solid #e5e7eb; padding: 10px; background-color: #ffffff; margin-top: 15px; text-align: center;">
-            <img src="../assets/img/portfolio/bioturing_task_scheduler.png" alt="BioTuring Task Scheduler Architecture" style="max-width: 100%; height: auto;">
-          </div>
-        </div>
+        <h3>Core engineering contributions</h3>
+        <h4>Architecture &amp; API Engineering</h4>
+        <p>
+          Architected the core asynchronous service infrastructure from scratch. Designed and deployed highly performant, type-safe REST API routes using Python and FastAPI to ingest and dispatch data analysis requests seamlessly.
+        </p>
 
-        <!-- Right Side: Metadata & Abstract -->
-        <div>
-          <div style="border-bottom: 1px dashed #e5e7eb; padding-bottom: 15px; margin-bottom: 15px;">
-            <div class="data-row"><span class="data-label">PROJECT TYPE</span><span class="data-value">BACKEND / LIBRARY</span></div>
-            <div class="data-row"><span class="data-label">COMPANY</span><span class="data-value">BIOTURING INC.</span></div>
-            <div class="data-row"><span class="data-label">PLATFORM URL</span><span class="data-value"><a href="https://bioturing.com/" target="_blank">BIOTURING.COM</a></span></div>
-            <div class="data-row"><span class="data-label">TIMELINE</span><span class="data-value">04/2022 - 06/2022</span></div>
-          </div>
+        <h4>Concurrency &amp; Lifecycle Management</h4>
+        <p>
+          Built robust process isolation, thread pools, and queuing logic to guarantee predictable execution behavior under variable computational loads. Implemented a managed TTL cache layer to optimize memory allocations and automatically clear expired datasets.
+        </p>
 
-          <h3 style="font-size: 12px; color: #71717a; margin-bottom: 10px;">OVERVIEW</h3>
-          <p style="text-transform: none; font-size: 13px; line-height: 1.6; margin: 0 0 25px 0;">
-            The BioTuring Task Scheduler is a core asynchronous execution engine integrated across both native standalone application layers (BBrowser offline mode) and cloud architectures via the BioTuring Enterprise Server Platform (BESP). The service handles heavy, computationally intensive analytical actions initialized by end-users.
-            <br><br>
-            To eliminate legacy bottlenecks where users were constrained to synchronous, single-task processing timelines, this scheduler introduces decoupled background message queues. Task requests are cleanly ingested, parsed, and handled sequentially by independent consumer threads. Final evaluation objects are automatically mapped to a Time-To-Live (TTL) caching layer to minimize repetitive computation overhead.
-          </p>
+        <h4>Maintenance &amp; Reliability Engineering</h4>
+        <p>
+          Maintained codebase health by establishing clean logging and unit testing protocols. Identified, isolated, and resolved race conditions and memory leaks within legacy multiprocessing integrations, greatly improving server availability.
+        </p>
 
-          <h3 style="font-size: 12px; color: #71717a; margin-bottom: 15px;">CORE ENGINEERING CONTRIBUTIONS</h3>
-
-          <div style="display: flex; flex-direction: column; gap: 20px;">
-            <div>
-              <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1c1917;">Architecture & API Engineering</h4>
-              <p style="text-transform: none; font-size: 12px; line-height: 1.5; color: #4b5563; margin: 0;">
-                Architected the core asynchronous service infrastructure from scratch. Designed and deployed highly performant, type-safe REST API routes using Python and FastAPI to ingest and dispatch data analysis requests seamlessly.
-              </p>
-            </div>
-
-            <div>
-              <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1c1917;">Concurrency & Lifecycle Management</h4>
-              <p style="text-transform: none; font-size: 12px; line-height: 1.5; color: #4b5563; margin: 0;">
-                Built robust process isolation, thread pools, and queuing logic to guarantee predictable execution behavior under variable computational loads. Implemented a managed TTL cache layer to optimize memory allocations and automatically clear expired datasets.
-              </p>
-            </div>
-
-            <div>
-              <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1c1917;">Maintenance & Reliability Engineering</h4>
-              <p style="text-transform: none; font-size: 12px; line-height: 1.5; color: #4b5563; margin: 0;">
-                Maintained codebase health by establishing clean logging and unit testing protocols. Identified, isolated, and resolved race conditions and memory leaks within legacy multiprocessing integrations, greatly improving server availability.
-              </p>
-            </div>
-          </div>
-
+        <h3>Gallery</h3>
+        <div class="gallery">
+          <figure>
+            <img src="../assets/img/portfolio/bioturing_task_scheduler.png" alt="BioTuring Task Scheduler Architecture">
+          </figure>
         </div>
       </div>
 
+      <div id="sidebar">
+        <dl class="facts">
+          <dt>Project type</dt><dd>Backend / library</dd>
+          <dt>Company</dt><dd>BioTuring</dd>
+          <dt>Platform URL</dt><dd><a href="https://bioturing.com/" target="_blank">bioturing.com</a></dd>
+          <dt>Timeline</dt><dd>04/2022 - 06/2022</dd>
+        </dl>
+      </div>
     </div>
   </div>
 

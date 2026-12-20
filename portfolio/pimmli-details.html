@@ -4,52 +4,45 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Nam Phung - Project Details</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
   <link href="../assets/css/style.css" rel="stylesheet">
 </head>
 <body>
 
   <site-header active="portfolio" root="../"></site-header>
 
-  <div class="container terminal-transition">
+  <div class="container">
+    <p class="back-link"><a href="../portfolio.html">&larr; Back to portfolio</a></p>
 
-    <div style="margin-bottom: 20px;">
-      <a href="../portfolio.html" style="font-size: 13px; font-weight: bold;">← BACK TO PORTFOLIO</a>
-    </div>
+    <h2>Predictive In-memory Multi-Level Indexing Algorithm for Spatiotemporal Trajectory Streams in Distributed Environments</h2>
 
-    <div class="panel">
-      <div class="panel-title">PROJECT SPECIFICATIONS</div>
+    <div class="layout">
+      <div id="main">
+        <h3>Abstract &amp; research summary</h3>
+        <p>
+          Trajectory analysis has grown significantly with the rapid expansion of GPS-enabled tracking infrastructure. Massive real-time streaming spatiotemporal datasets provide critical foundational value to urban planning, mapping applications, and transport routing services. These modern frameworks rely heavily on execution patterns like range queries and join queries.
+        </p>
+        <p>
+          To resolve traditional latency bottlenecks when handling massive stream inputs, this thesis introduces <strong>PIMMLI (Predictive In-memory Multi-Level Indexing)</strong>, a novel algorithm designed to improve indexing scalability.
+        </p>
+        <p>
+          Benchmarked systematically against the industry state-of-the-art DITA algorithm across multiple hyperparameter variants, rigorous evaluations on real-world tracking streams demonstrate that PIMMLI delivers comparable baseline performance for standard range queries, generates at least a <strong class="hl">5.8% efficiency gain</strong> on join queries, and accelerates average data ingestion times with a <strong class="hl">28.10% optimization</strong> in overall trajectory indexing throughput.
+        </p>
 
-      <div class="grid-2">
-        <div>
-          <h2 style="font-size: 16px; margin-top: 0; line-height: 1.4; color: #1c1917;">
-            Predictive In-memory Multi-Level Indexing Algorithm for Spatiotemporal Trajectory Streams in Distributed Environments
-          </h2>
-          <div style="border: 1px solid #e5e7eb; padding: 10px; background-color: #ffffff; margin-top: 15px; text-align: center;">
-            <img src="../assets/img/portfolio/pimmli.png" alt="PIMMLI Algorithm Diagram" style="max-width: 100%; height: auto;">
-          </div>
-        </div>
-
-        <div>
-          <div style="border-bottom: 1px dashed #e5e7eb; padding-bottom: 15px; margin-bottom: 15px;">
-            <div class="data-row"><span class="data-label">PROJECT TYPE</span><span class="data-value">MASTER'S THESIS</span></div>
-            <div class="data-row"><span class="data-label">INSTITUTION</span><span class="data-value">UNIVERSITY OF MINNESOTA DULUTH</span></div>
-            <div class="data-row"><span class="data-label">TIMELINE</span><span class="data-value">08/2022 - 07/2024</span></div>
-          </div>
-
-          <h3 style="font-size: 12px; color: #71717a; margin-bottom: 10px;">ABSTRACT & RESEARCH SUMMARY</h3>
-          <p style="text-transform: none; font-size: 13px; line-height: 1.6; margin: 0;">
-            Trajectory analysis has grown significantly with the rapid expansion of GPS-enabled tracking infrastructure. Massive real-time streaming spatiotemporal datasets provide critical foundational value to urban planning, mapping applications, and transport routing services. These modern frameworks rely heavily on execution patterns like range queries and join queries.
-            <br><br>
-            To resolve traditional latency bottlenecks when handling massive stream inputs, this thesis introduces <strong>PIMMLI (Predictive In-memory Multi-Level Indexing)</strong>, a novel algorithm designed to improve indexing scalability.
-            <br><br>
-            Benchmarked systematically against the industry state-of-the-art DITA algorithm across multiple hyperparameter variants, rigorous evaluations on real-world tracking streams demonstrate that PIMMLI delivers comparable baseline performance for standard range queries, generates at least a <span class="status-green">5.8% efficiency gain</span> on join queries, and accelerates average data ingestion times with a <span class="status-green">28.10% optimization</span> in overall trajectory indexing throughput.
-          </p>
+        <h3>Gallery</h3>
+        <div class="gallery">
+          <figure>
+            <img src="../assets/img/portfolio/pimmli.png" alt="PIMMLI Algorithm Diagram">
+          </figure>
         </div>
       </div>
 
+      <div id="sidebar">
+        <dl class="facts">
+          <dt>Project type</dt><dd>Master&rsquo;s thesis</dd>
+          <dt>Institution</dt><dd>University of Minnesota Duluth</dd>
+          <dt>Timeline</dt><dd>08/2022 - 07/2024</dd>
+        </dl>
+      </div>
     </div>
   </div>
 

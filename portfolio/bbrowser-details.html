@@ -4,105 +4,79 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Nam Phung - Project Details</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
   <link href="../assets/css/style.css" rel="stylesheet">
 </head>
 <body>
 
   <site-header active="portfolio" root="../"></site-header>
 
-  <div class="container terminal-transition">
+  <div class="container">
+    <p class="back-link"><a href="../portfolio.html">&larr; Back to portfolio</a></p>
 
-    <div style="margin-bottom: 20px;">
-      <a href="../portfolio.html" style="font-size: 13px; font-weight: bold;">← BACK TO PORTFOLIO</a>
-    </div>
+    <h2>BioTuring Browser (BBrowser) — Single-Cell Omics Platform</h2>
 
-    <div class="panel">
-      <div class="panel-title">PROJECT SPECIFICATIONS</div>
+    <div class="layout">
+      <div id="main">
+        <h3>Overview</h3>
+        <p>
+          BioTuring BBrowser is an advanced analytics platform engineered to accelerate single-cell omics research. By combining large-scale biological datasets with high-performance computation and rich interactive visualization modules, the system enables scientists to efficiently query and unlock critical diagnostic patterns across complex cellular datasets.
+        </p>
 
-      <div class="grid-2">
-        <div>
-          <h2 style="font-size: 16px; margin-top: 0; line-height: 1.4; color: #1c1917;">
-            BioTuring Browser (BBrowser) — Single-Cell Omics Platform
-          </h2>
+        <h3>Core engineering contributions</h3>
+        <h4>Differential Expression (DE) Analysis Engine</h4>
+        <p>
+          Designed and built a modern intuitive workspace interface for downstream cellular evaluation. Implemented underlying statistical testing routines (including t-Tests, Wilcoxon rank-sum, and ANOVA frameworks) within the backend R services, significantly optimizing processing paths to reduce end-to-end execution times.
+        </p>
 
-          <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
-            <div style="border: 1px solid #e5e7eb; padding: 10px; background-color: #ffffff; text-align: center;">
-              <img src="../assets/img/portfolio/bbrowser_intro.png" alt="BBrowser Introduction Interface" style="max-width: 100%; height: auto;">
-            </div>
-            <div style="border: 1px solid #e5e7eb; padding: 10px; background-color: #ffffff; text-align: center;">
-              <img src="../assets/img/portfolio/bbrowser_subcluster.png" alt="BBrowser Subcluster Analysis" style="max-width: 100%; height: auto;">
-            </div>
-            <div style="border: 1px solid #e5e7eb; padding: 10px; background-color: #ffffff; text-align: center;">
-              <img src="../assets/img/portfolio/bbrowser_de_analysis.png" alt="Differential Expression Engine" style="max-width: 100%; height: auto;">
-            </div>
-            <div style="border: 1px solid #e5e7eb; padding: 10px; background-color: #ffffff; text-align: center;">
-              <img src="../assets/img/portfolio/bbrowser_query_gene_expression.png" alt="Gene Expression Query Module" style="max-width: 100%; height: auto;">
-            </div>
-          </div>
+        <h4>Scientific Visualization Architecture</h4>
+        <p>
+          Engineered multi-million cell rendering architectures by successfully migrating standard matrix modules to high-density ComplexHeatMap engines. Created bespoke multi-gene violin plotting structures and upgraded underlying spatial scatter plotting capabilities to cleanly render rich metadata layers and gene-expression color maps.
+        </p>
+
+        <h4>Internal Automated Ingestion Pipelines</h4>
+        <p>
+          Architected automation management interfaces utilized by internal data engineering teams to safely catalog, schedule, and distribute new dataset additions. Integrated control endpoints to register asset metadata within MongoDB instances while uploading target structural binary files smoothly into remote Amazon S3 cloud storage buckets.
+        </p>
+
+        <h4>Multi-Attribute Database Discovery</h4>
+        <p>
+          Developed flexible faceted database filtering structures, enabling immediate text and taxonomy matching across curated cell types, target technologies, and study keywords. Added visual summary profiles (sunburst paths and detailed bar metrics) to instantly present data structures before prompting storage downloads.
+        </p>
+
+        <h4>Ontology Lineage Visualization</h4>
+        <p>
+          Created a dedicated tree navigation framework for biological cell classification. The reactive interface maps cellular ontology strings into direct visual hierarchies, making parental and downstream descendant cell lineages instantly scannable for laboratory researchers.
+        </p>
+
+        <h4>System Maintenance &amp; Refactoring</h4>
+        <p>
+          Led critical refactoring initiatives to modernize legacy modules, ensuring better maintainability and performance across the platform. Improved codebase health by implementing cleaner abstractions and optimizing core data handling logic.
+        </p>
+
+        <h3>Gallery</h3>
+        <div class="gallery">
+          <figure>
+            <img src="../assets/img/portfolio/bbrowser_intro.png" alt="BBrowser Introduction Interface">
+          </figure>
+          <figure>
+            <img src="../assets/img/portfolio/bbrowser_subcluster.png" alt="BBrowser Subcluster Analysis">
+          </figure>
+          <figure>
+            <img src="../assets/img/portfolio/bbrowser_de_analysis.png" alt="Differential Expression Engine">
+          </figure>
+          <figure>
+            <img src="../assets/img/portfolio/bbrowser_query_gene_expression.png" alt="Gene Expression Query Module">
+          </figure>
         </div>
+      </div>
 
-        <div>
-          <div style="border-bottom: 1px dashed #e5e7eb; padding-bottom: 15px; margin-bottom: 15px;">
-            <div class="data-row"><span class="data-label">PROJECT TYPE</span><span class="data-value">DESKTOP SOFTWARE</span></div>
-            <div class="data-row"><span class="data-label">COMPANY</span><span class="data-value">BIOTURING INC.</span></div>
-            <div class="data-row"><span class="data-label">PLATFORM URL</span><span class="data-value"><a href="https://bioturing.com/" target="_blank">BIOTURING.COM</a></span></div>
-            <div class="data-row"><span class="data-label">TIMELINE</span><span class="data-value">03/2020 - 07/2022</span></div>
-          </div>
-
-          <h3 style="font-size: 12px; color: #71717a; margin-bottom: 10px;">OVERVIEW</h3>
-          <p style="text-transform: none; font-size: 13px; line-height: 1.6; margin: 0 0 25px 0;">
-            BioTuring BBrowser is an advanced analytics platform engineered to accelerate single-cell omics research. By combining large-scale biological datasets with high-performance computation and rich interactive visualization modules, the system enables scientists to efficiently query and unlock critical diagnostic patterns across complex cellular datasets.
-          </p>
-
-          <h3 style="font-size: 12px; color: #71717a; margin-bottom: 15px;">CORE ENGINEERING CONTRIBUTIONS</h3>
-
-          <div style="display: flex; flex-direction: column; gap: 20px;">
-            <div>
-              <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1c1917;">Differential Expression (DE) Analysis Engine</h4>
-              <p style="text-transform: none; font-size: 12px; line-height: 1.5; color: #4b5563; margin: 0;">
-                Designed and built a modern intuitive workspace interface for downstream cellular evaluation. Implemented underlying statistical testing routines (including t-Tests, Wilcoxon rank-sum, and ANOVA frameworks) within the backend R services, significantly optimizing processing paths to reduce end-to-end execution times.
-              </p>
-            </div>
-
-            <div>
-              <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1c1917;">Scientific Visualization Architecture</h4>
-              <p style="text-transform: none; font-size: 12px; line-height: 1.5; color: #4b5563; margin: 0;">
-                Engineered multi-million cell rendering architectures by successfully migrating standard matrix modules to high-density ComplexHeatMap engines. Created bespoke multi-gene violin plotting structures and upgraded underlying spatial scatter plotting capabilities to cleanly render rich metadata layers and gene-expression color maps.
-              </p>
-            </div>
-
-            <div>
-              <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1c1917;">Internal Automated Ingestion Pipelines</h4>
-              <p style="text-transform: none; font-size: 12px; line-height: 1.5; color: #4b5563; margin: 0;">
-                Architected automation management interfaces utilized by internal data engineering teams to safely catalog, schedule, and distribute new dataset additions. Integrated control endpoints to register asset metadata within MongoDB instances while uploading target structural binary files smoothly into remote Amazon S3 cloud storage buckets.
-              </p>
-            </div>
-
-            <div>
-              <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1c1917;">Multi-Attribute Database Discovery</h4>
-              <p style="text-transform: none; font-size: 12px; line-height: 1.5; color: #4b5563; margin: 0;">
-                Developed flexible faceted database filtering structures, enabling immediate text and taxonomy matching across curated cell types, target technologies, and study keywords. Added visual summary profiles (sunburst paths and detailed bar metrics) to instantly present data structures before prompting storage downloads.
-              </p>
-            </div>
-
-            <div>
-              <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1c1917;">Ontology Lineage Visualization</h4>
-              <p style="text-transform: none; font-size: 12px; line-height: 1.5; color: #4b5563; margin: 0;">
-                Created a dedicated tree navigation framework for biological cell classification. The reactive interface maps cellular ontology strings into direct visual hierarchies, making parental and downstream descendant cell lineages instantly scannable for laboratory researchers.
-              </p>
-            </div>
-
-            <div>
-              <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1c1917;">System Maintenance & Refactoring</h4>
-              <p style="text-transform: none; font-size: 12px; line-height: 1.5; color: #4b5563; margin: 0;">
-                Led critical refactoring initiatives to modernize legacy modules, ensuring better maintainability and performance across the platform. Improved codebase health by implementing cleaner abstractions and optimizing core data handling logic.
-              </p>
-            </div>
-          </div>
-        </div>
+      <div id="sidebar">
+        <dl class="facts">
+          <dt>Project type</dt><dd>Desktop software</dd>
+          <dt>Company</dt><dd>BioTuring</dd>
+          <dt>Platform URL</dt><dd><a href="https://bioturing.com/" target="_blank">bioturing.com</a></dd>
+          <dt>Timeline</dt><dd>03/2020 - 07/2022</dd>
+        </dl>
       </div>
     </div>
   </div>

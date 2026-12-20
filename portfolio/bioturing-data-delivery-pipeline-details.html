@@ -4,84 +4,64 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Nam Phung - Project Details</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
   <link href="../assets/css/style.css" rel="stylesheet">
 </head>
 <body>
 
   <site-header active="portfolio" root="../"></site-header>
 
-  <div class="container terminal-transition">
+  <div class="container">
+    <p class="back-link"><a href="../portfolio.html">&larr; Back to portfolio</a></p>
 
-    <div style="margin-bottom: 20px;">
-      <a href="../portfolio.html" style="font-size: 13px; font-weight: bold;">← BACK TO PORTFOLIO</a>
-    </div>
+    <h2>BioTuring Internal Automated Data Delivery Pipeline</h2>
 
-    <div class="panel">
-      <div class="panel-title">PROJECT SPECIFICATIONS</div>
+    <div class="layout">
+      <div id="main">
+        <h3>Overview</h3>
+        <p>
+          The BioTuring Data Delivery Pipeline is an automated ETL and publishing framework engineered to streamline how internal data science teams catalog and release curated biological datasets. Managed directly via an administrator control interface, this data pipeline handles high-volume publish operations by converting manual delivery steps into robust, decoupled automated sequences.
+        </p>
+        <p>
+          When an administrator initiates a data release request, the metadata and binaries are processed through a centralized task queue. A managed task coordinator orchestrates distribution out to isolated data workers. Each operational worker processes the complex data packages safely, writing core large-scale single-cell asset streams to Amazon S3 cloud object storage, registering indexed records in MongoDB, and generating persistence audit tracks inside a relational MySQL instance.
+        </p>
 
-      <div class="grid-2">
-        <div>
-          <h2 style="font-size: 16px; margin-top: 0; line-height: 1.4; color: #1c1917;">
-            BioTuring Internal Automated Data Delivery Pipeline
-          </h2>
-          <div style="border: 1px solid #e5e7eb; padding: 10px; background-color: #ffffff; margin-top: 15px; text-align: center;">
-            <img src="../assets/img/portfolio/data_delivery_pipeline.png" alt="Data Delivery Pipeline Flow Diagram" style="max-width: 100%; height: auto;">
-          </div>
-        </div>
+        <h3>Core engineering contributions</h3>
+        <h4>ETL Pipeline &amp; API Design</h4>
+        <p>
+          Architected the core end-to-end data processing flow and structured API backend services from scratch. Developed secure, resilient programmatic ingestion endpoints to capture multi-attribute dataset attributes (titles, study abstracts, experimental sequencing technologies) cleanly and safely.
+        </p>
 
-        <div>
-          <div style="border-bottom: 1px dashed #e5e7eb; padding-bottom: 15px; margin-bottom: 15px;">
-            <div class="data-row"><span class="data-label">PROJECT TYPE</span><span class="data-value">DEVOPS / INFRASTRUCTURE</span></div>
-            <div class="data-row"><span class="data-label">COMPANY</span><span class="data-value">BIOTURING INC.</span></div>
-            <div class="data-row"><span class="data-label">PLATFORM URL</span><span class="data-value"><a href="https://bioturing.com/" target="_blank">BIOTURING.COM</a></span></div>
-            <div class="data-row"><span class="data-label">TIMELINE</span><span class="data-value">12/2021 - 02/2022</span></div>
-          </div>
+        <h4>Distributed Storage &amp; Database Orchestration</h4>
+        <p>
+          Implemented multi-tier transaction mappings across disparate database technologies. Engineered worker nodes to simultaneously pipe massive compressed binary biological payload configurations to Amazon S3 cloud buckets while documenting non-relational document indexing properties inside MongoDB.
+        </p>
 
-          <h3 style="font-size: 12px; color: #71717a; margin-bottom: 10px;">OVERVIEW</h3>
-          <p style="text-transform: none; font-size: 13px; line-height: 1.6; margin: 0 0 25px 0;">
-            The BioTuring Data Delivery Pipeline is an automated ETL and publishing framework engineered to streamline how internal data science teams catalog and release curated biological datasets. Managed directly via an administrator control interface, this data pipeline handles high-volume publish operations by converting manual delivery steps into robust, decoupled automated sequences.
-            <br><br>
-            When an administrator initiates a data release request, the metadata and binaries are processed through a centralized task queue. A managed task coordinator orchestrates distribution out to isolated data workers. Each operational worker processes the complex data packages safely, writing core large-scale single-cell asset streams to Amazon S3 cloud object storage, registering indexed records in MongoDB, and generating persistence audit tracks inside a relational MySQL instance.
-          </p>
+        <h4>Administrative Management Interface</h4>
+        <p>
+          Built a clean, highly reliable web application dashboard panel specifically for the internal data engineering team. This unified management console gives administrators real-time tracking transparency into pending releases, system execution state, and data worker availability.
+        </p>
 
-          <h3 style="font-size: 12px; color: #71717a; margin-bottom: 15px;">CORE ENGINEERING CONTRIBUTIONS</h3>
+        <h4>Audit Auditing &amp; Failure Resilience</h4>
+        <p>
+          Integrated structured logging architectures using MySQL databases to maintain strict operational integrity across public releases. Programmed smart retry logic and state machine isolation parameters to elegantly handle network disruptions and unblock stuck queues without experiencing data corruption.
+        </p>
 
-          <div style="display: flex; flex-direction: column; gap: 20px;">
-            <div>
-              <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1c1917;">ETL Pipeline & API Design</h4>
-              <p style="text-transform: none; font-size: 12px; line-height: 1.5; color: #4b5563; margin: 0;">
-                Architected the core end-to-end data processing flow and structured API backend services from scratch. Developed secure, resilient programmatic ingestion endpoints to capture multi-attribute dataset attributes (titles, study abstracts, experimental sequencing technologies) cleanly and safely.
-              </p>
-            </div>
-
-            <div>
-              <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1c1917;">Distributed Storage & Database Orchestration</h4>
-              <p style="text-transform: none; font-size: 12px; line-height: 1.5; color: #4b5563; margin: 0;">
-                Implemented multi-tier transaction mappings across disparate database technologies. Engineered worker nodes to simultaneously pipe massive compressed binary biological payload configurations to Amazon S3 cloud buckets while documenting non-relational document indexing properties inside MongoDB.
-              </p>
-            </div>
-
-            <div>
-              <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1c1917;">Administrative Management Interface</h4>
-              <p style="text-transform: none; font-size: 12px; line-height: 1.5; color: #4b5563; margin: 0;">
-                Built a clean, highly reliable web application dashboard panel specifically for the internal data engineering team. This unified management console gives administrators real-time tracking transparency into pending releases, system execution state, and data worker availability.
-              </p>
-            </div>
-
-            <div>
-              <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1c1917;">Audit Auditing & Failure Resilience</h4>
-              <p style="text-transform: none; font-size: 12px; line-height: 1.5; color: #4b5563; margin: 0;">
-                Integrated structured logging architectures using MySQL databases to maintain strict operational integrity across public releases. Programmed smart retry logic and state machine isolation parameters to elegantly handle network disruptions and unblock stuck queues without experiencing data corruption.
-              </p>
-            </div>
-          </div>
-
+        <h3>Gallery</h3>
+        <div class="gallery">
+          <figure>
+            <img src="../assets/img/portfolio/data_delivery_pipeline.png" alt="Data Delivery Pipeline Flow Diagram">
+          </figure>
         </div>
       </div>
 
+      <div id="sidebar">
+        <dl class="facts">
+          <dt>Project type</dt><dd>DevOps / infrastructure</dd>
+          <dt>Company</dt><dd>BioTuring</dd>
+          <dt>Platform URL</dt><dd><a href="https://bioturing.com/" target="_blank">bioturing.com</a></dd>
+          <dt>Timeline</dt><dd>12/2021 - 02/2022</dd>
+        </dl>
+      </div>
     </div>
   </div>
 
